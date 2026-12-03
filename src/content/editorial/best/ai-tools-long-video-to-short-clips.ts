@@ -3,10 +3,11 @@ import type { BestPage } from "@/lib/editorial/types";
 export const longVideoToShortClips: BestPage = {
   kind: "best",
   slug: "ai-tools-long-video-to-short-clips",
-  title: "The best AI tools to turn long videos into short clips",
-  description: "Six AI clipping tools compared on how they pick moments, what you can edit, where clips publish and what the free plans allow.",
+  title: "AI tools that turn long videos into short clips: free plans compared on watermarks and resolution",
+  description: "Six AI clipping tools compared on what the free plan really allows: watermarks, export resolution, length limits and renewal, plus how each picks moments.",
   author: "Ordalin",
   publishedAt: "2026-10-01",
+  updatedAt: "2026-12-03",
   status: "published",
   groupSlug: "video",
   intro: [
@@ -75,10 +76,10 @@ export const longVideoToShortClips: BestPage = {
       toolSlug: "scribix",
       label: "Best for self-contained podcast and interview clips",
       bestFor: "Podcasters and interviewers who care most that each clip makes sense to someone who missed the episode, and who want transcripts and post copy in the same place.",
-      notIdealIf: "You want to start from a YouTube link, need split-screen or screen-plus-speaker layouts, or expect to edit clips on the free plan.",
+      notIdealIf: "You want to start from a YouTube link, need split-screen or screen-plus-speaker layouts, or want to try clipping on a free plan.",
       summary: [
         "Scribix uses the spoken content and timing to suggest moments with enough context to stand on their own. On paid plans you can cut further clips from transcript text or exact times, adjust framing with automatic follow, fit or manual crop, restyle captions and publish to YouTube, TikTok and LinkedIn with copy tailored per platform.",
-        "Its limits are specific. Sources must be uploaded from your device, each video gets one AI clipping pass, there is no split-screen layout, and free accounts can only export the suggested clips as they are. The free allowance is 60 minutes once, not monthly.",
+        "Its limits are specific. Sources come from an upload or a Google Drive, Dropbox or direct video link (a YouTube link imports captions only), each video gets one AI clipping pass, and there is no split-screen layout. There is no free clipping: it starts on a paid plan, and paid exports carry no watermark.",
       ],
     },
   ],
@@ -100,15 +101,15 @@ export const longVideoToShortClips: BestPage = {
   faq: [
     {
       question: "Which of these tools has a free plan that renews every month?",
-      answer: "OpusClip and Vizard each give 60 credits a month, and Descript one media hour a month. Kapwing's free plan includes 10 credits with watermarked 720p exports. Klap's free try-out covers one video, and Scribix's free 60 minutes are a one-time allowance.",
+      answer: "OpusClip and Vizard each give 60 credits a month, and Descript one media hour a month. Kapwing's free plan includes 10 credits with watermarked 720p exports. Klap's free try-out covers one video. Scribix has no free clipping allowance: clipping starts on a paid plan.",
     },
     {
       question: "Can I clip a YouTube video without downloading it first?",
-      answer: "Vizard and Klap accept YouTube links, and OpusClip accepts links from YouTube and other sources on Pro. Scribix needs a file uploaded from your device. A YouTube link there imports captions only.",
+      answer: "Vizard and Klap accept YouTube links, and OpusClip accepts links from YouTube and other sources on Pro. Scribix takes an uploaded file or a Google Drive, Dropbox or direct video link; a YouTube link there imports captions only.",
     },
     {
       question: "Will the free clips have a watermark?",
-      answer: "OpusClip and Kapwing state that free exports are watermarked. Vizard lists watermark removal as part of its paid Creator plan, and its free exports are limited to 720p. Scribix's free plan exports the original AI cuts without editing.",
+      answer: "OpusClip and Kapwing state that free exports are watermarked. Vizard lists watermark removal as part of its paid Creator plan, and its free exports are limited to 720p. Scribix has no free clipping, and its paid exports carry no watermark.",
     },
     {
       question: "Which tools can post clips straight to social media?",
