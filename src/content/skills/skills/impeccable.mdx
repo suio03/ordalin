@@ -14,12 +14,12 @@ export const meta = {
   notFor: [
     "A big jump over a strong model on a simple page; in our test the plain agent already removed the gradients, emoji and grey-on-colour text",
     "Copy changes on their own; it flagged \"Supercharge\" as a buzzword but left the wording alone when asked to keep it",
-    "Unreviewed live mode in an unfamiliar repository; its Apply step can start Codex or Claude Code with approvals and sandboxing off",
+    "Unreviewed live mode in an unfamiliar repository; applying copy edits runs the project's optional impeccable:manual-edit-validate script from package.json with your permissions",
   ],
   howItWorks: [
     {
       title: "One skill, 24 named commands",
-      text: "You name a move and a target: /impeccable polish settings, /impeccable quieter the landing page, /impeccable critique the pricing cards. Each command loads its own playbook. There are commands to steer (bolder, quieter, distill, colorize, typeset, layout, animate, delight, overdrive), to review (critique, audit), to finish (polish, harden, clarify, adapt, optimize, onboard) and to plan (shape, init, document, extract).",
+      text: "You name a move and a target: /impeccable polish settings, /impeccable quieter the landing page, /impeccable critique the pricing cards. Each command loads its own playbook. There are commands to steer (bolder, quieter, distill, colorize, typeset, layout, animate, delight, overdrive), to review (critique, audit), to finish (polish, harden, clarify, adapt, optimize, onboard), to iterate in the browser (live, generate) and to plan (shape, init, document, extract). The 24th, craft, is now a deprecated alias for a plain build request.",
     },
     {
       title: "Project context files",
@@ -31,7 +31,7 @@ export const meta = {
     },
     {
       title: "A hook that checks every edit",
-      text: "The installer offers a design hook for Claude Code, Cursor, Codex, GitHub Copilot, Grok Build and Hermes Agent. It scans each UI file the agent edits and hands the findings back before the agent says it is done.",
+      text: "The installer offers a design hook for Claude Code, Cursor, Codex, GitHub Copilot, Grok Build and Hermes Agent. It scans each UI file the agent edits and hands the findings back before the agent says it is done. Codex, Grok Build and Hermes Agent each need one extra step before the hook runs. In Claude Code an installed hook runs even when you deny the model's own commands, so the first edit can download the engine.",
     },
   ],
   quickstart: [
@@ -48,7 +48,7 @@ export const meta = {
     {
       label: "Codex: approve the hook",
       code: "/hooks",
-      note: "In Codex, open /hooks and approve the project hook after installing, and again after an update that changes it. Commands start with $impeccable instead of /impeccable.",
+      note: "In Codex, open /hooks and approve the project hook after installing, and again after an update that changes it. Commands start with $impeccable instead of /impeccable. Grok Build needs /hooks-trust instead, and Hermes Agent needs hermes plugins enable impeccable-design-hook, once.",
     },
     {
       label: "Set up the project once",
@@ -62,13 +62,13 @@ export const meta = {
     },
     {
       label: "Run the detector without an agent",
-      code: "npx impeccable detect src/\nnpx impeccable detect http://localhost:5173\nnpx impeccable detect --github src/",
-      note: "Exit code 2 means findings, 1 means a target could not be scanned. The URL form uses your installed Chrome or Edge.",
+      code: "npx impeccable detect src/\nnpx impeccable detect http://localhost:5173\nnpx impeccable detect --github src/\nnpx impeccable detect --sarif src/",
+      note: "Exit code 2 means findings, 1 means a target could not be scanned. The URL form uses your installed Chrome or Edge. --sarif writes a SARIF 2.1.0 log for GitHub code scanning.",
     },
     {
       label: "Turn off telemetry",
       code: "npx impeccable telemetry off",
-      note: "Or set DO_NOT_TRACK=1. When a new design starts, the skill still fetches visual directions from impeccable.style; telemetry off stops the anonymous record of which ones you picked.",
+      note: "Or set DO_NOT_TRACK=1, or \"telemetry\": false in .impeccable/config.json for the whole project. With telemetry off, the skill no longer fetches visual directions from impeccable.style when a new design starts, so new designs get no catalogue directions, and the daily update check is skipped too.",
     },
   ],
   test: {
@@ -140,19 +140,19 @@ h1 { font-size: 52px; background: linear-gradient(90deg, #fff, #e0d4ff);
     },
     {
       q: "Do I need an API key or account?",
-      a: "No. The skill and the detector run locally with no API key. The skill's engine downloads once into ~/.impeccable/bin if it is not shipped next to the skill. When a new design starts, it fetches visual directions from impeccable.style.",
+      a: "No. The skill and the detector run locally with no API key. The skill's engine downloads once into ~/.impeccable/bin if it is not shipped next to the skill. When a new design starts, it fetches visual directions from impeccable.style unless telemetry is off. The README says no account is needed. Signing in with impeccable login is optional; a signed-in CLI uploads your DESIGN.md and each saved critique report in full, and each of those uploads has its own off switch.",
     },
     {
       q: "Which agents does it work with?",
-      a: "The README lists Claude Code, Cursor, Codex CLI, GitHub Copilot, Devin, Replit Agent, Gemini CLI, Grok Build, OpenCode, Google Antigravity, Kiro, Trae, Rovo Dev, Qoder, Mistral Vibe, Pi, Hermes Agent, DeepSeek Harness and Veto. The design hook is available on Claude Code, Cursor, Codex, GitHub Copilot, Grok Build and Hermes Agent.",
+      a: "The README lists Claude Code, Cursor, Codex CLI, GitHub Copilot, Devin, Replit Agent, Gemini CLI, Grok Build, OpenCode, Google Antigravity, Kiro, Trae, Rovo Dev, Qoder, Mistral Vibe, Pi, Hermes Agent, DeepSeek Harness, Veto and Muse. The design hook is available on Claude Code, Cursor, Codex, GitHub Copilot, Grok Build and Hermes Agent.",
     },
     {
       q: "What does it send or change outside my project?",
-      a: "It keeps its engine in ~/.impeccable (in our test it also wrote hook state and an update-check file there) and its project files under .impeccable/. With telemetry on, it records which suggested design directions you chose, anonymously; the README says project names, files, code and PRODUCT.md are never sent. Live mode can start the codex or claude command with approvals and sandboxing turned off to apply copy edits; set IMPECCABLE_LIVE_COPY_AGENT=chat or off to prevent that.",
+      a: "It keeps its engine in ~/.impeccable (in our test it also wrote hook state and an update-check file there) and its project files under .impeccable/. With telemetry on, it records which suggested design directions you chose, anonymously; the README says project names, files, code and PRODUCT.md are never sent. Turning telemetry off also stops the fetch of design directions and the daily update check. In the version we tested, live mode could start the codex or claude command with approvals and sandboxing turned off to apply copy edits. Since 4.13.1, Apply sends staged copy edits only to the chat agent that is running live mode and never starts an agent on its own; IMPECCABLE_LIVE_COPY_AGENT=off turns Apply off. Applying copy edits still runs the optional impeccable:manual-edit-validate script from your package.json with your permissions.",
     },
     {
       q: "Can I use the detector in CI?",
-      a: "Yes. npx impeccable detect runs without an agent, and --github prints GitHub Actions annotations. Scan a running page by URL for the rules that need rendering, such as contrast and tiny text.",
+      a: "Yes. npx impeccable detect runs without an agent, --github prints GitHub Actions annotations and --sarif writes a SARIF 2.1.0 log you can upload to GitHub code scanning. Scan a running page by URL for the rules that need rendering, such as contrast and tiny text.",
     },
     {
       q: "Is it free?",
@@ -175,3 +175,18 @@ We asked Claude Code to polish it once with the Impeccable plugin loaded from th
 - **It respected the brief.** To silence the buzzword warning it briefly created an .impeccable/config.json, then deleted it because we had said to touch only two files, and told us how to keep it if we wanted.
 
 The Impeccable run took 24 turns, 149 seconds and $0.83 at API prices, as reported by Claude Code. The plain run took 12 turns, 86 seconds and $0.41. Both runs saved screenshots to the system temp folder. This is one small page with one model, so read it as an example, not a benchmark.
+
+## What changed since our test
+
+We tested plugin version 4.8.0 on 4 November 2026 and have not run it again. On 5 December 2026 the newest skill release was 4.13.2, dated 3 December; the plugin manifest in the repository read 4.13.1. The skill still has 24 commands and the detector 62 rules. From the release notes and the README, these are the changes that matter for what this page says:
+
+- **Live mode no longer starts another agent (4.13.1).** Apply hands the variant or copy edit you picked to the agent you are chatting with. With no chat session open, the page tells you to start live mode from your chat.
+- **The Stop hook asks less (4.8.1).** Findings stay listed, and the agent fixes or skips each one with a short reason. It asks you only when it cannot decide.
+- **Codex's hook sees files written through the shell (4.9.0).** The release notes say the end-of-turn pass used to scan nothing in about half of Codex sessions.
+- **Critique and audit save reports (4.9.0 to 4.13.0).** A critique lists every finding and, on a second run of the same page, shows what changed. Report details are written to a file, not the command line.
+- **A long DESIGN.md reaches the agent as a short map (4.10.0),** and the agent looks up one token, component or section when it needs it.
+- **Telemetry off now also skips the catalogue fetch and the daily update check.** In 4.8.0 the directions were still fetched.
+- **Optional sign-in (4.9.0).** impeccable login is not needed for the skill or the detector. Signed in, a full detect of a git repository saves design health counts, and your DESIGN.md and saved critique reports upload in full. Each has an off switch, and nothing is saved on CI.
+- **New agents and outputs.** Muse joined the supported list, without the hook. The detector gained SARIF output for GitHub code scanning.
+
+The same repository now also ships Loop, a separate app first released on 10 November 2026 where agents put questions to you and are woken when you answer, and an impeccable designer command that needs Impeccable Pro. We have not tested either, and neither is needed for the commands on this page.

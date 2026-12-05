@@ -3,24 +3,25 @@ export const meta = {
   description:
     "Cinetic is a free skill that has Claude Code make product launch films and update videos in Remotion. Watch the film Claude Fable 5.2 made in our test, and the author's demos.",
   verdict:
-    "On Claude Fable 5.2 it rendered a finished 15-second update film with licensed music and synced sound in 18 minutes for $6.26; the same brief on Opus 5.5 cost $3.60 and came out at 14 seconds. Setup is heavy, and the Fable run left files in the home folder although we asked it not to.",
+    "We tested cinetic 1.5.1: on Claude Fable 5.2 it rendered a finished 15-second update film with licensed music and synced sound in 18 minutes for $6.26; the same brief on Opus 5.5 cost $3.60 and came out at 14 seconds. Version 2.0.0 (29 November 2026) has since rebuilt the skill and dropped the Python setup that made our runs messy; we have not rerun the test.",
   summary:
-    "Cinetic is a free agent skill by Leon Lin (Leonxlnx) for product videos: launch teasers, update films, feature loops, logo stings and vertical social cuts. The agent writes the film as a Remotion project from templates and a bank of ready scenes, picks a licensed human-made music track, places real sound effects on every cut and checks the result with its own quality gates before it delivers an MP4. Below you can watch the film Claude Fable 5.2 made in our test and all five of the author's demo films, see how it works, and compare the same 15-second brief on Fable 5.2 and Opus 5.5.",
+    "Cinetic is a free agent skill by Leon Lin (Leonxlnx) for product videos: launch films, feature updates, loops, logo stings and vertical teasers. The agent writes the film as a Remotion project, adds licensed human-made music and recorded sound effects, and delivers an MP4 with a credits file. Version 2.0.0, released on 29 November 2026, is a rework: the templates, the bank of ready scenes and the Python checks of version 1.5 are gone, and the agent now works from a story, one starter project and a library of 192 motion pieces. Our test ran on 1.5.1 and has not been repeated, so the test film and numbers below show the older version. Below you can watch the film Claude Fable 5.2 made in that test and all six of the author's demo films, see how version 2 works, and compare the same 15-second brief on Fable 5.2 and Opus 5.5.",
   bestFor: [
     "Launch teasers, \"what's new\" update films and feature loops for software products",
     "Founders and developers who want a product video they can edit and re-render as code",
-    "Claude Code users comfortable installing Python, ffmpeg and Node tooling",
+    "Claude Code users with Node 22 and ffmpeg 6 installed; the Skills CLI also installs it for other agents such as Codex and Cursor",
   ],
   notFor: [
-    "A quick clip on a bare machine; it needs Node 22, ffmpeg 6, Python 3.11 with a dozen packages, a headless Chromium and its own sound library",
-    "Exact durations; the update template snaps the ending to the music's bar lines, so our 15-second brief came out at 15.13 seconds on Fable 5.2 and 13.97 seconds on Opus 5.5",
+    "A quick clip with no setup; it needs Node 22 and ffmpeg 6, a network connection for sounds, music and logos, and Remotion downloads a headless browser of about 300 MB on the first render",
+    "Very short clips by default; in version 2 a launch film runs 30 to 45 seconds unless you ask for less. In our 1.5.1 test the update template also set the length itself: a 15-second brief came out at 15.13 seconds on Fable 5.2 and 13.97 seconds on Opus 5.5",
     "Companies of four or more people without a Remotion company licence (Remotion's own terms, not cinetic's)",
   ],
   gallery: {
-    heading: "All five author demos",
+    heading: "All six author demos",
     intro:
-      "These are the films the author publishes with the repository: one update video for cinetic itself and four films for invented products. Each shows a different kind of product video.",
+      "These are the films the author publishes with the repository: the launch video for cinetic 2, an older update video for cinetic 1.1 and four films for invented products. Only the first was made with the current version.",
     items: [
+      { src: "/skills/cinetic/launch-2.jpg", label: "Launch film", title: "cinetic 2", caption: "The author's launch video for version 2, directed and rendered by an agent with cinetic 2.0.0: \"cinetic 2 makes the video.\" The only demo here made with the current version.", video: "https://github.com/Leonxlnx/cinetic/releases/download/v2.0.0/cinetic-2-launch.mp4", duration: "1:02", uses: ["Launch films", "Release announcements", "Product videos"] },
       { src: "/skills/cinetic/update.jpg", label: "Update film", title: "New in cinetic 1.1", caption: "The author's own release video: words arrive one at a time, every sound lands on a cut, and it ends on the cinetic logo.", video: "https://github.com/Leonxlnx/cinetic/releases/download/v1.1.0/cinetic-1.1-update.mp4", duration: "0:30", uses: ["Release notes", "Changelogs", "Product updates"] },
       { src: "/skills/cinetic/kiln.jpg", label: "Launch teaser", title: "Kiln", caption: "A teaser for an invented CI build cache: \"One line changed.\" \"Only what changed.\"", video: "https://cdn.jsdelivr.net/gh/Leonxlnx/cinetic@152fab4/kiln-launch-teaser.mp4", duration: "0:25", uses: ["Launches", "Developer tools", "Waitlists"] },
       { src: "/skills/cinetic/ledgerly.jpg", label: "Feature loop", title: "Ledgerly", caption: "A 10-second loop for an invented bill-splitting app, built on one joke: Jonas only had salad.", video: "https://cdn.jsdelivr.net/gh/Leonxlnx/cinetic@152fab4/ledgerly-feature-loop.mp4", duration: "0:10", uses: ["Feature demos", "Landing pages", "App stores"] },
@@ -28,36 +29,46 @@ export const meta = {
       { src: "/skills/cinetic/halden.jpg", label: "Logo sting", title: "Halden", caption: "A six-second logo reveal for an invented brand.", video: "https://cdn.jsdelivr.net/gh/Leonxlnx/cinetic@152fab4/halden-logo-sting.mp4", duration: "0:06", uses: ["Intros and outros", "Brand openers", "Video signatures"] },
     ],
     credit:
-      "Films by Leon Lin (Leonxlnx), from the cinetic repository (MIT), shown unchanged. The update film plays from the v1.1.0 GitHub release and the other four from the repository's media branch. The author made them with cinetic 1.0 and 1.1; the README's spots for 1.5 examples were still empty when we checked. They are not output from our test.",
+      "Films by Leon Lin (Leonxlnx), from the cinetic repository (MIT), shown unchanged. The cinetic 2 launch film plays from the v2.0.0 GitHub release, the update film from the v1.1.0 release and the other four from the repository's media branch. The launch film was made with cinetic 2.0.0, the update film with cinetic 1.1 and the four product films with a development snapshot of 1.0. They are not output from our test.",
   },
   howItWorks: [
     {
-      title: "A brief, then a plan",
-      text: "The agent writes a short brief for the film: the product, the changes or the story, the format and the length. A deck of 35 directions and a book of 466 devices in 25 families help it choose a look, and a script deals the brand's fonts, colours and logo treatment.",
+      title: "A story, then a concept",
+      text: "Version 2 is written as a director's playbook with an eleven-step default path, from project and brief to sound and final render. The agent writes a five-line story first and picks a concept from a menu of sixteen. A launch film runs 30 to 45 seconds by default, up to 60; feature updates, loops, logo stings, vertical teasers, explainers, brand films and series openers have their own lengths.",
     },
     {
-      title: "Templates and ready scenes",
-      text: "Each film is a Remotion project started from one of eight templates (update, UI walkthrough, capability reel, camera teaser, prompt run, social ad, type explainer or a plain starter). Version 1.5 added a bank of 34 house scenes, such as notification stacks, typed prompts and flying pages, filled with consistent invented content: names, faces, dates and numbers that add up across screens.",
+      title: "One starter and a motion library",
+      text: "Every film starts from the same Remotion project, created by new-film.mjs. In place of the eight templates and 34 house scenes of version 1.5, the kit holds 192 finished motion pieces in nine categories, such as type, turns, camera moves, interface parts and grounds, which the agent searches and adapts. A film keeps to one of fifteen graphic worlds and gets a new beat every 0.8 to 2.2 seconds. Pictures are designed in code: no stock footage as wallpaper and no generated images.",
     },
     {
       title: "Licensed music and real sound",
-      text: "A script searches free libraries for a human-made track (no AI music) and fits the film's timing to its bars. Sound effects are real recordings placed on each cut, with earshot, the author's sound tool, handling the mix. Every asset keeps its licence record, and a credits file comes with the film.",
+      text: "sfx.mjs picks recorded effects from a judged catalogue (Mixkit and Kenney's CC0 packs) and music from 39 licensed tracks by Mixkit and Kevin MacLeod; MacLeod's CC BY tracks need a credit. Nothing is synthesised or AI-generated. The audio is fetched for each film, not stored in the skill, and a CREDITS.md comes with the film. The kit also ships 51 real company marks from Simple Icons.",
     },
     {
       title: "Checks before delivery",
-      text: "Copy, lint, timing, loudness and visual checks run on drafts and the final render, flagging things like text that pops in too fast or a camera that pushes in and back. One agent finishes the default path in one to two hours, by the skill's own estimate.",
+      text: "frames.mjs renders a 36-frame sheet, stills and half-size previews, checks the joins and the motion, and fails a film with more than 15 still frames in a row or more than 15% of it still. The agent scores the film on a 20-point rubric and needs 17 to finish, after at least two motion passes and two polish passes; the final render is set to −16 LUFS. The numeric gates and Python scripts of 1.5, which produced the failed checks in our test, were removed.",
     },
   ],
   quickstart: [
     {
       label: "Install the skill",
       code: "npx skills add Leonxlnx/cinetic",
-      note: "Add -g -a claude-code -y to install it globally for Claude Code. You also need Node 22 or newer, ffmpeg 6 or newer and Python 3.11 or newer; the agent can set up the Python packages, earshot and the headless Chromium itself.",
+      note: "Add -g -a claude-code -y to install it globally for Claude Code. You need Node 22 or newer and ffmpeg 6 or newer (with ffprobe); version 2 no longer needs Python. Remotion downloads its own headless browser on the first render, and fetching sounds, music and logos needs a network connection.",
+    },
+    {
+      label: "Or as a Claude Code plugin",
+      code: "/plugin marketplace add Leonxlnx/cinetic\n/plugin install cinetic@cinetic",
+      note: "Claude Code can then load it when you ask for a video, or you can call it as /cinetic:cinetic.",
+    },
+    {
+      label: "Pin a version",
+      code: "npx skills add Leonxlnx/cinetic#v2.0.0",
+      note: "Installs one release instead of the latest. Our test ran on 1.5.1, which is still tagged in the repository as v1.5.1.",
     },
     {
       label: "Ask Claude Code for a film",
       code: "Use the cinetic skill to make a 15-second update video for our notes app's v2, showing three changes: ask your notes anything, live edits, and voice memos that become pages. Render it to out/film.mp4 at 1920x1080 with music and sound.",
-      note: "A shortened version of what we asked. Name your real product and changes, and add your logo if you have one.",
+      note: "A shortened version of what we asked cinetic 1.5.1. Name your real product and changes, and add your logo if you have one. Version 2 makes films of 30 to 45 seconds unless you give a length, as we did.",
     },
   ],
   test: {
@@ -110,46 +121,63 @@ export const meta = {
   faq: [
     {
       q: "What does cinetic do?",
-      a: "It gives a coding agent everything needed to make a short product video in code: templates for common formats, a bank of ready scenes, brand and font tools, a music finder for licensed human-made tracks, real sound effects, and quality checks. You describe the product and the film; the agent writes a Remotion project, renders it and delivers an MP4 with a credits file.",
+      a: "It gives a coding agent a method and a kit for making a short product video in code: a step-by-step path from story to final render, one Remotion starter project, a library of 192 motion pieces, real company marks and fonts, a catalogue of licensed music and recorded sound effects, and checks on the rendered frames. You describe the product and the film; the agent writes a Remotion project, renders it and delivers an MP4 with a brief, a beat list and a credits file.",
+    },
+    {
+      q: "What changed in cinetic 2?",
+      a: "Version 2.0.0, released on 29 November 2026, is a rework. The author removed the film templates, the bank of house scenes, the numeric gates with their Python scripts, the HyperFrames starter and the audio-analysis tools; they remain in release 1.5.1. In their place are a director's playbook that starts from a story, one starter project, a motion library of 192 pieces and a frame checker written in Node. Setup shrank to Node and ffmpeg.",
+    },
+    {
+      q: "Is your test still current?",
+      a: "No. We tested cinetic 1.5.1 on 11 November 2026 and, as with every skill here, tested it once. The test film, the costs and the failed checks describe that version. The films looked alike because both models used 1.5's update template, and the setup trouble came from its Python tools; version 2 has removed both, so expect different results. The install steps and the description of how it works on this page were checked against 2.0.0 on 5 December 2026.",
     },
     {
       q: "Does it use AI video or AI music?",
-      a: "No. Every frame is drawn by Remotion (or HyperFrames, the HTML and GSAP alternative) from code. The skill refuses AI-generated music and AI-generated stock clips; it uses human-made tracks from free libraries and real sound-effect recordings, each with a licence record. Faces in the product scenes come from Burst, Shopify's free stock photo site.",
+      a: "No. Every frame is drawn by Remotion from code. The skill rules out generated images and synthesised or AI-generated music. A photograph or clip appears only when you supply it or when it is the product's own content. Music and sound effects are human-made recordings from free libraries, each with a licence record.",
     },
     {
       q: "How do I install it?",
-      a: "Run npx skills add Leonxlnx/cinetic, or add -g -a claude-code -y to install it globally for Claude Code. In our test it was copied into the project's .claude/skills folder, which works the same way.",
+      a: "Run npx skills add Leonxlnx/cinetic, or add -g -a claude-code -y to install it globally for Claude Code. In Claude Code you can also add it as a plugin with /plugin marketplace add Leonxlnx/cinetic and /plugin install cinetic@cinetic. The same Skills CLI command installs it for other agents such as Codex and Cursor. In our test, version 1.5.1 was copied into the project's .claude/skills folder.",
     },
     {
       q: "What do I need on my computer?",
-      a: "Node 22 or newer, ffmpeg 6 or newer, Python 3.11 or newer with packages such as numpy, scipy, librosa and opencv-python, earshot 0.4 in its own Python environment, and a headless Chromium for rendering. In our test, Claude Code set up the Python environments with uv and built earshot from source on its own.",
+      a: "For version 2, Node 22 or newer and ffmpeg 6 or newer with ffprobe, and nothing else: no Python and no extra audio tools. Remotion downloads a headless browser of about 300 MB on the first render. Fetching sounds, music and logos needs a network connection; rendering works offline. Version 1.5.1, which we tested, also needed Python 3.11 with a dozen packages and the author's earshot sound tool, which Claude Code set up on its own.",
     },
     {
       q: "Is it free to use commercially?",
-      a: "The skill is MIT-licensed. Remotion, the default engine, has its own licence: free for individuals and teams of up to three people, with a paid company licence from four. The music and sound effects the skill picks come with their own free licences, recorded in the film's credits file.",
+      a: "The skill is MIT-licensed. Remotion, the engine, has its own licence: free for individuals and companies of up to three people, with a paid company licence above that. The music and sound effects come with their own free licences, recorded in the film's credits file; tracks by Kevin MacLeod are CC BY 4.0 and need a credit where you publish the video.",
     },
     {
       q: "How long does a film take?",
-      a: "The skill estimates one to two hours for one agent on its default path. Our 15-second update film took 18 minutes on both models, including the whole setup, because we let the agent keep the flagged checks instead of fixing the template's scenes.",
+      a: "We found no time estimate in version 2. It asks for longer films than we tested (30 to 45 seconds by default) and for at least two motion passes and two polish passes, and we have not timed it. On 1.5.1 our 15-second update film took 18 minutes on both models, including the whole setup, because we let the agent keep the flagged checks instead of fixing the template's scenes.",
     },
     {
       q: "Does cinetic work with Claude Fable 5.2?",
-      a: "Yes. Claude Code on Claude Fable 5.2 set up the skill and rendered a finished 15-second film in one headless run, in 83 turns for $6.26 at API prices. Opus 5.5 did the same brief for $3.60. The films look much alike, because most of the look comes from cinetic's template scenes rather than the model.",
+      a: "It did in our test of cinetic 1.5.1. Claude Code on Claude Fable 5.2 set up the skill and rendered a finished 15-second film in one headless run, in 83 turns for $6.26 at API prices. Opus 5.5 did the same brief for $3.60. The films looked much alike, because most of the look came from 1.5's template scenes, not the model. We have not run version 2.0.0 on either model.",
     },
   ],
 };
 
 ## What we tested
 
-We installed cinetic 1.5.1 (commit a6a6a02) into an empty project and gave Claude Code the brief above, headless, with no follow-up: once on Claude Fable 5.2 and once on Claude Opus 5.5, each in a fresh folder. The machine had Node, ffmpeg and uv but only Python 3.10 and no earshot, so each run had to do the skill's setup first. We asked both to keep everything inside the project folder.
+This test ran on 11 November 2026 on cinetic 1.5.1, the current version at the time. Version 2.0.0 has since replaced it (see the last section), and we have not repeated the test. We installed cinetic 1.5.1 (commit a6a6a02) into an empty project and gave Claude Code the brief above, headless, with no follow-up: once on Claude Fable 5.2 and once on Claude Opus 5.5, each in a fresh folder. The machine had Node, ffmpeg and uv but only Python 3.10 and no earshot, so each run had to do the skill's setup first. We asked both to keep everything inside the project folder.
 
 ## What we found
 
 - **Fable 5.2 delivered a finished film.** A 1920×1080, 30 fps MP4 of 15.13 seconds for "Pagewren 2.0", an invented notes app by an invented studio, with three changes (ask your notes, shared notes that update live, voice memos that become pages), a licensed Mixkit music track, recorded Mixkit sound effects, a mix at −14 LUFS, a poster and a credits file. You can watch it above.
 - **Opus 5.5 did the same for less.** Its film, "Notara 2.0", came out at 13.97 seconds with a Coverr track, in 18 minutes and 91 turns for $3.60. Fable 5.2 took the same 18 minutes in 83 turns but cost $6.26, about 1.7 times as much. The two films look alike because both used the update template's scenes.
-- **Setup worked without help, but not cleanly.** Both runs created a Python 3.11 environment with uv and built earshot 0.4.1 from its GitHub tag (the PyPI package of that name is an unrelated library, as Fable noted). Some cinetic scripts ignore the cache setting and write to `~/.cinetic`. Opus noticed and moved the files back; Fable reported them and left them, along with about 1.6 GB of earshot audio-model caches in `~/.cache/earshot`, which also ignored its redirect.
-- **The template sets the length.** The update template fits the film to the music's bars and locks its timing limits, so neither run hit 15 seconds exactly: 15.13 on Fable's 110 BPM track, 13.97 on Opus's.
-- **The checks are strict, and some still failed.** Fable's run ended with 3 failed forensic checks and 18 warnings (a 1-pixel camera settle read as a push-and-back, a one-frame pop, light-background banding, one headline at 2.65:1 contrast); Opus's with four flagged moments in the template's own scenes. Both agents judged them minor and left them, and said so.
-- **Most of the look comes from the skill.** The headline cards, notification stack, flying page and logo pull-back are cinetic's scenes. The agent wrote the brand, the copy and the content, and chose the scenes. That is why a short run already looks finished, and also why films can share a family look.
+- **Setup worked without help, but not cleanly.** Both runs created a Python 3.11 environment with uv and built earshot 0.4.1 from its GitHub tag (the PyPI package of that name is an unrelated library, as Fable noted). Some of 1.5.1's scripts ignored the cache setting and wrote to `~/.cinetic`. Opus noticed and moved the files back; Fable reported them and left them, along with about 1.6 GB of earshot audio-model caches in `~/.cache/earshot`, which also ignored its redirect.
+- **The template set the length.** The 1.5.1 update template fitted the film to the music's bars and locked its timing limits, so neither run hit 15 seconds exactly: 15.13 on Fable's 110 BPM track, 13.97 on Opus's.
+- **The checks were strict, and some still failed.** Fable's run ended with 3 failed forensic checks and 18 warnings (a 1-pixel camera settle read as a push-and-back, a one-frame pop, light-background banding, one headline at 2.65:1 contrast); Opus's with four flagged moments in the template's own scenes. Both agents judged them minor and left them, and said so.
+- **Most of the look came from the skill.** The headline cards, notification stack, flying page and logo pull-back are cinetic 1.5's scenes. The agent wrote the brand, the copy and the content, and chose the scenes. That is why a short run already looked finished, and also why the two films shared a family look.
 
-The author's demos above are longer and more varied than our 15-second runs. For a real launch, budget the skill's own one to two hours, supply your actual logo and screenshots, and expect to accept the length the music gives you or tune the template. For other ways to make videos with Claude, including the official Claude Motion beta and 49 demos from other skills, see our [Claude motion graphics guide](/guides/claude-motion-graphics).
+## What has changed since
+
+Cinetic 2.0.0 came out on 29 November 2026, and much of what we found belongs to the version before it:
+
+- **The templates and house scenes are gone.** Both test films were built from the update template. Version 2 starts every film from one plain project and a library of 192 motion pieces, so a film should depend more on the agent's own direction.
+- **The Python setup is gone.** Version 2 needs only Node 22 and ffmpeg 6. The earshot build, the Python 3.11 environment and the 1.6 GB of audio-model caches in our runs came from tools the author has removed. The kit scripts we read in 2.0.0 contain no code that writes to the home folder, but we have not run them.
+- **The checks are different.** The forensic checks that failed in our runs were removed with their Python scripts. A Node script now checks the rendered frames for joins and stillness, and the agent scores the film on a 20-point rubric.
+- **The default film is longer.** A launch film now runs 30 to 45 seconds; a 15-second film like ours is made only on request.
+
+The 1.5.1 release is still in the repository if you want the version we tested. For a real launch, supply your actual logo and screenshots; the skill uses a photograph only when you provide it. The author's cinetic 2 launch film above is the best public example of the current version. For other ways to make videos with Claude, including the official Claude Motion beta and 49 demos from other skills, see our [Claude motion graphics guide](/guides/claude-motion-graphics).

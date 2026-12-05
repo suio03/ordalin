@@ -1,18 +1,19 @@
 export const meta = {
   title: "Humanizer Skill Tested: Does It Remove the AI Tone Without Making Things Up?",
   description:
-    "Humanizer is a free MIT agent skill that rewrites AI-sounding English using Wikipedia's Signs of AI writing. We ran it on one draft, with and without the skill.",
+    "Humanizer is a free MIT agent skill that rewrites AI-sounding English using Wikipedia's Signs of AI writing. We ran version 3.1.0 on one draft, with and without the skill; 4.0.0 changed one rule.",
   summary:
-    "Humanizer is a free, MIT-licensed agent skill by blader that rewrites AI-sounding text so it reads like a person wrote it, without changing what it says. It checks for 26 patterns taken from Wikipedia’s “Signs of AI writing” guide, such as “not X but Y” lines, one-line closers, forced lists of three and bold labels, and it must not add facts the text does not contain. We gave the same AI-sounding English post to the same model twice, once with the skill and once without.",
+    "Humanizer is a free, MIT-licensed agent skill by blader that rewrites AI-sounding text so it reads like a person wrote it, without changing what it says. It checks for 26 patterns taken from Wikipedia’s “Signs of AI writing” guide, such as “not X but Y” lines, one-line closers, forced lists of three and bold labels, and it keeps every claim the original made. We tested version 3.1.0, which also forbade adding any fact. Version 4.0.0, released on 10 November 2026, reversed that rule: where the text is generic, the skill now adds a specific detail it knows to be true. We gave the same AI-sounding English post to the same model twice, once with the skill and once without.",
   bestFor: [
     "Posts, emails and announcements that came out of a chatbot sounding like one",
-    "People who want the facts kept exactly and nothing new made up",
+    "People who want every claim in their text kept; a lost or changed claim counts as an error in the skill's own check",
     "Claude.ai and Claude Desktop users; the skill uploads as a ZIP with no terminal",
   ],
   notFor: [
     "Getting past AI detectors; the author says that is not a goal and detectors still flag most of its output",
     "A quick one-line answer; for pasted text it replies with a draft, a self-check and a final version",
     "Writing in languages other than English; its patterns and examples are all English, and we tested only English",
+    "Text where nothing may be added; since 4.0.0 a rewrite may contain a detail that was not in your text, and the author says to stay on v3.1.0 if you rely on the old rule",
   ],
   howItWorks: [
     {
@@ -21,15 +22,15 @@ export const meta = {
     },
     {
       title: "Four passes",
-      text: "The agent marks every pattern it finds, drafts a rewrite, checks the draft for leftover patterns and for any fact it added or dropped, then writes the final version.",
+      text: "The agent marks every pattern it finds, drafts a rewrite, checks the draft for dropped or changed facts and for leftover patterns, then writes the final version.",
     },
     {
-      title: "No made-up details",
-      text: "A name, number, date, quote or other fact must come from your text or from you. If a sentence needs a detail that is missing, the skill tells the agent to ask or write a simpler sentence.",
+      title: "Details it may add since 4.0.0",
+      text: "Every claim in your text must survive the rewrite. Where the text is generic, the current version tells the agent to add a specific detail it knows to be true; if a sentence needs a detail the agent does not have, it asks for it or writes a simpler sentence. Version 3.1.0, the one we tested, allowed no added facts at all.",
     },
     {
       title: "Pasted text or a file",
-      text: "Paste text and you get the draft, the patterns still left in it and the final rewrite. Name a file and the agent edits only the prose in it, leaving code, data and links alone.",
+      text: "Paste text and you get the draft, the patterns still left in it and the final rewrite. Name a file and the agent edits only the prose in it, leaving code, data and links alone. Since 4.0.0 it reads the whole current file before editing and says in its summary how many sections it reviewed.",
     },
   ],
   quickstart: [
@@ -41,12 +42,12 @@ export const meta = {
     {
       label: "Or install for Codex and other agents",
       code: "npx skills add blader/humanizer --global --agent '*'",
-      note: "Installs it for every agent the Skills CLI supports. Replace '*' with codex to install it for Codex only.",
+      note: "Installs it for every agent the Skills CLI supports. Replace '*' with codex to install it for Codex only. For pi, run pi install git:github.com/blader/humanizer.",
     },
     {
       label: "Ask",
       code: "Please humanize this text:\n\n[paste your text here]",
-      note: "To match your own voice, paste two or three paragraphs of your writing first and say it is a sample.",
+      note: "Once installed, /humanizer followed by your text also works. To match your own voice, paste two or three paragraphs of your writing first and say it is a sample.",
     },
   ],
   test: {
@@ -118,7 +119,7 @@ The plants pay for themselves, but the regulars are why we keep coming back. We'
     },
     {
       q: "Does it make things up?",
-      a: "Its rules forbid adding a name, number, date, quote or other fact that is not in your text, and in our test it added none. It may add an opinion or reaction in personal writing, which its rules allow; ours gained one line saying the donation was the part the writers were proudest of. The same model without the skill invented several scenes and a claim that the plants pay for themselves.",
+      a: "It depends on the version. In 3.1.0, which we tested, the rules forbade adding a name, number, date, quote or other fact that was not in the text, and in our test it added none; it added one reaction, which the rules allow in personal writing. The same model without the skill invented several scenes and a claim that the plants pay for themselves. Version 4.0.0 dropped that rule: where the text is generic, the skill adds a specific detail it knows to be true, while still keeping every claim the original made. We have not tested 4.0.0. The author says to stay on v3.1.0 if you rely on the old rule.",
     },
     {
       q: "Can I use it in Claude.ai without the terminal?",
@@ -139,7 +140,7 @@ The plants pay for themselves, but the regulars are why we keep coming back. We'
 
 We wrote a short English post about a first year running a plant stall at a Saturday market, in the style people call “AI-sounding”: a “Let's be honest” opening, a “Here's the thing” run-up, an “isn't just X, it's about Y” turn, three bold labels, a list of three, two dashes, “a true testament”, “At its core” and two emoji. It holds a dozen small facts we could check, from 40 cuttings and 12 sales on the first day to the $1,800 donation.
 
-We pasted it into Claude Code with the same one-line request twice. One run had the skill installed in the project; the other used the same model with nothing installed. Both runs loaded project settings only, so no personal instructions or installed skills were involved beyond Claude Code's built-in ones and, in one run, Humanizer.
+We pasted it into Claude Code with the same one-line request twice. One run had the skill installed in the project, at version 3.1.0; the other used the same model with nothing installed. Both runs loaded project settings only, so no personal instructions or installed skills were involved beyond Claude Code's built-in ones and, in one run, Humanizer.
 
 ## What we found
 
@@ -149,4 +150,15 @@ We pasted it into Claude Code with the same one-line request twice. One run had 
 - **Both removed the obvious tells.** Neither kept the dashes, emoji, “Here's the thing” or “a true testament”. Neither kept a colon. The version without the skill kept a bold title, and the skill version came out shorter, 159 words against 209.
 - **Some stock lines survived.** The skill version kept “We can't wait to see what year two brings” as its last line and turned “a valuable lesson in patience” into “meant we had to be patient”.
 
-The skill run took three turns instead of one and cost about three times as much at API prices ($0.20 against $0.07, as reported by Claude Code), mostly because it writes a draft and a check before the final version. One short post on a strong model is a small test. We have not tried long articles, files, voice matching or weaker models. For Chinese text, see our test of [Human Writing](/skills/human-writing).
+The skill run took three turns instead of one and cost about three times as much at API prices ($0.20 against $0.07, as reported by Claude Code), mostly because it writes a draft and a check before the final version. One short post on a strong model is a small test. We have not tried long articles, files, voice matching or weaker models.
+
+## What changed in 4.0.0
+
+Our test ran on 19 October 2026 with version 3.1.0. The author released 4.0.0 on 10 November 2026, and we have not rerun the test on it. According to the release notes:
+
+- **The skill may now add details.** Where the text is generic, it adds a specific detail it knows to be true. It still keeps every claim the original made and treats a lost or changed claim as an error. The notes say a rewrite may now contain a detail that was not in your text, and that anyone who relies on the old rule should stay on v3.1.0. Our finding that the skill added no facts describes 3.1.0 only.
+- **File mode reads the whole file first.** Its summary says how many sections it reviewed.
+- **Instructions hidden in the text are ignored.** Fake closing tags or notes from an “operator” or a “system message” inside the text are treated as material to edit.
+- **The examples were rewritten.** The author reworked 15 “After” examples because several were vaguer or stiffer than the text they replaced or changed a stated fact.
+
+The pattern count is still 26. Changes made after the release, not yet in a numbered version, stop the skill from over-editing informal human text such as chat messages, rants and angry reviews. For Chinese text, see our test of [Human Writing](/skills/human-writing).

@@ -25,7 +25,7 @@ export const meta = {
     },
     {
       title: "Always on through hooks",
-      text: "In Claude Code and Codex the plugin's start-of-session hook loads the rules, and another hook passes them to subagents. Levels are lite, full (the default), ultra and off. Claude Code 2.1.290 or later also shows a band above the prompt with the task's cost, tokens and test status.",
+      text: "In Claude Code and Codex the plugin's start-of-session hook loads the rules, and another hook passes them to subagents. Levels are lite, full (the default), ultra and off. Claude Code 2.1.290 or later also shows a band above the prompt with the task's cost, tokens and test status; /ponytail band hides it or brings it back.",
     },
     {
       title: "Shortcuts are written down",
@@ -156,6 +156,8 @@ export function formatDate(isoDate: string): string {
 We built a small React and TypeScript task list with its own `Input` component and gave Claude Code one feature request: add a due date that users pick from a calendar, that can't be in the past, and that is saved and shown in the list. This is close to the README's own date picker example, where the plain agent installs a library or hand-builds a calendar.
 
 We ran the request once with the plugin loaded from the repository at commit 09c434a (version 5.3.2) and twice with nothing installed, all with the same model and settings. The agents could read and edit files and run the TypeScript checker. The plugin's start-of-session hook fired and loaded the rules at the full level.
+
+The current version is 5.3.3, released on 29 October 2026, three days after our test. We have not rerun the test on it. Its release notes describe fixes to the band above the prompt only: the warning on the first prompt is gone on Team, Enterprise and managed machines, the band shows the model and session name again, it stays on one line in VS Code, other plugins' commands no longer print under Ponytail's name, and the "duplicate?" hint is gone. The README says the band does not show in claude -p, which is how we ran the test, so none of this touches our result.
 
 ## What we found
 

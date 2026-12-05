@@ -3,7 +3,7 @@ export const meta = {
   description:
     "Watermarks Remover is a free agent skill that strips C2PA, AI metadata and hidden Unicode marks from text and files. See what our test verified, and what it couldn't.",
   verdict:
-    "On an image we made with a signed C2PA manifest and AI labels in its EXIF, XMP and IPTC metadata, it removed all of them, and the pixels stayed identical. On a note with 15 hidden or unusual characters, it removed every one without changing a word. It took 1.5 minutes, 14 turns and $0.53 at API prices. Its other half, rewriting text to break statistical watermarks, needs a model backend we didn't set up, and nothing can verify it.",
+    "On an image we made with a signed C2PA manifest and AI labels in its EXIF, XMP and IPTC metadata, it removed all of them, and the pixels stayed identical. On a note with 15 hidden or unusual characters, it removed every one without changing a word. It took 1.5 minutes, 14 turns and $0.53 at API prices. Its other half, rewriting text to break statistical watermarks, needs a model backend we didn't set up, and for most vendors there is no public detector to verify it against.",
   summary:
     "Our test checked the parts of Watermarks Remover that can be checked. It is a free, MIT-licensed project by Guillaume Meyer: an agent skill, remove-ai-marks, plus a small Python service that does the actual cleaning. The skill is only instructions. It tells the agent to send each file to the service on your machine (by default 127.0.0.1:8765), read the report and save the cleaned copy. The service removes three kinds of mark: invisible Unicode characters in text (Layer A), statistical watermarks hidden in word choice by rewriting the text (Layer B), and provenance metadata such as C2PA Content Credentials, EXIF, XMP and document properties in images, PDFs, Office files, audio and video. Labels like these are how many AI tools disclose that content is machine-made, and the EU AI Act's Article 50 asks AI providers to mark their output, so this is a tool for content you own and may publish without the label. We gave it an image and a note we made ourselves, each carrying known marks, and checked every byte before and after.",
   bestFor: [
@@ -33,7 +33,7 @@ export const meta = {
     },
     {
       title: "Rewrite (Layer B), if configured",
-      text: "Statistical watermarks live in which words a model picks, so the only remedy is rewording. Since v0.7.0 the service's text route runs a rewrite after Layer A, using an LLM endpoint you configure and a roberta-large model. Without them it refuses with an error. The README is frank that this is best-effort, flattens the writing, and can't be proven to work while vendors keep their detectors private.",
+      text: "Statistical watermarks live in which words a model picks, so the only remedy is rewording. Since v0.7.0 the service's text route runs a rewrite after Layer A, using an LLM endpoint you configure and a roberta-large model. Without them it refuses with an error. The README is frank that this is best-effort, flattens the writing, and in general can't be proven to work while most vendors keep their detectors private. Since 2026-12-05 it names one exception: Mistral's detection API can check text generated on Mistral's own cloud. The service never calls it; you run that check yourself.",
     },
   ],
   quickstart: [
@@ -104,7 +104,11 @@ export const meta = {
     },
     {
       q: "Can it remove SynthID or other invisible watermarks?",
-      a: "Not by default. Watermarks woven into an image's pixels, such as Google's SynthID, survive a metadata strip. The project has optional, heavy backends for pixel removal and SynthID scoring, which we did not set up. For SynthID in text, Layer B rewrites the wording, and the README says no tool can certify that a vendor's detector will fail afterwards.",
+      a: "Not by default. Watermarks woven into an image's pixels, such as Google's SynthID, survive a metadata strip. The project has optional, heavy backends for pixel removal and SynthID scoring, which we did not set up. For SynthID in text, Layer B rewrites the wording, and the README says no tool can certify in general that a vendor's detector will fail afterwards.",
+    },
+    {
+      q: "Does it cover Mistral's Keyrings watermark?",
+      a: "The project's documentation has covered it since 2026-12-05; the code and the release, v0.7.0, did not change. According to the README, Mistral has marked its outputs since 2 December 2026 with a statistical watermark in text and speech, called Keyrings, with a detector called TextOrca, and with C2PA Content Credentials on supported files. The project treats them like other vendors' marks: the file cleaners strip the C2PA layer, and the Layer B rewrite is the best-effort attempt on the text watermark. Pixel marks in Mistral's images are out of scope. The README says Mistral's detection API, which needs an API key and is not billed, can check output from Mistral's Serverless and Private Cloud before and after a clean, that text under about 200 tokens is too short to detect reliably, and that a negative result doesn't prove the mark is gone. The service doesn't call that API. Our test ran on 2026-11-10 and included no Mistral content.",
     },
     {
       q: "Does it change my image or my words?",
@@ -134,13 +138,13 @@ We installed the skill from commit 5a62be6 into a project folder with two files 
 - **The metadata really went.** All 20 XMP, EXIF and IPTC tags and the C2PA manifest were gone; c2patool found no claim at all. The pixels were byte-for-byte the same after decoding. The inspect step had listed every label first, including that the manifest appeared twice in the file.
 - **Every hidden character went, and no words changed.** The note dropped from 291 to 249 bytes and became plain ASCII. It matched, exactly, the copy we built ourselves by removing the invisible characters and normalising the spaces.
 - **The text route expects a rewrite.** Since v0.7.0 the service rewrites text after removing hidden characters, and with no rewrite model configured it refused the .txt file. The agent worked around it by sending the note as Markdown, which cleans characters only, and said so plainly in its report.
-- **The rewrite half is unverified.** We didn't configure Layer B. Even if we had, there's no public detector for Claude's, OpenAI's or Gemini's text watermarks to test against, which the README itself says.
+- **The rewrite half is unverified.** We didn't configure Layer B. Even if we had, there's no public detector for Claude's, OpenAI's or Gemini's text watermarks to test against, which the README itself says. Since our test the README has added one exception, Mistral's detection API for text generated on Mistral's own cloud; our note was not Mistral output.
 - **It handled the setup on its own.** It cloned the repository, found port 8765 taken by another process, ran the service on 8766 instead, and stopped it at the end. The whole run took 1.5 minutes.
 
 ## Limitations
 
 - **It removes disclosure labels.** C2PA, IPTC's AI source type and similar fields are how AI tools say content is machine-made, and laws such as the EU AI Act's Article 50 and many platforms' rules expect that to stay visible. Use it on content you own and may share unlabelled; the project's ethics note says the same.
-- **Layer B is unverified.** We did not test the rewrite. The README calls it best-effort, warns that it degrades the writing, and says no tool can certify a vendor detector will fail.
+- **Layer B is unverified.** We did not test the rewrite. The README calls it best-effort, warns that it degrades the writing, and says no tool can certify in general that a vendor detector will fail. Mistral's detection API is the one vendor check it points to, and only for output from Mistral's cloud.
 - **It needs a local service.** The skill does nothing on its own. You run a Python service, locally or in Docker, and the agent talks to it over HTTP. Optional backends for pixel watermarks, SynthID scoring and Layer B add large models and dependencies.
 - **It ships a watermark-stealing module.** The repository's stealer folder estimates which tokens a text watermark favours by querying a watermarked model at scale, for use by a paraphraser. The author frames it as robustness research; the skill doesn't call it, and we didn't run it.
 - **Pixel and soft-bound marks can survive.** A metadata strip doesn't touch a watermark inside the pixels. C2PA soft binding can also link a stripped image back to its manifest online.

@@ -3,7 +3,7 @@ export const meta = {
   description:
     "Human Writing is a free MIT agent skill for plainer, human-sounding prose. Its rules target Chinese, so we tested it on an English draft. See both outputs.",
   summary:
-    "Human Writing is a free, MIT-licensed agent skill by KKKKhazix for writing and revising prose so it sounds like a person talking. It asks the agent to check it has real material first, then cuts report-speak, colons, dashes, “not X but Y” turns and stock phrases, and varies sentence length. Its rules and checker are written for Chinese, so we tested whether they carry over to English: one AI-sounding English draft, rewritten by the same model with and without the skill.",
+    "Human Writing is a free, MIT-licensed agent skill by KKKKhazix for writing and revising prose so it sounds like a person talking. It asks the agent to check it has real material first, then cuts report-speak, colons, dashes, “not X but Y” turns and stock phrases, and varies sentence length. Its rules and checker are written for Chinese, so we tested whether they carry over to English: one AI-sounding English draft, rewritten by the same model with and without the skill. We tested version 1.1.0; version 1.2.0, released on 8 November 2026, changed the fiction rules, the Chinese checker and the install options, not the rules our test exercised.",
   bestFor: [
     "Blog posts and answers that read like a template",
     "People who already have the facts and want them told plainly",
@@ -83,11 +83,15 @@ The timer helps. What made the biggest difference was keeping the phone out of t
     },
     {
       q: "How do I install it?",
-      a: "The README suggests sending your agent one line asking it to install the skill from https://github.com/KKKKhazix/human-writing. If your agent cannot do that, copy the human-writing folder from the repository or its latest release into ~/.agents/skills/ and keep the folder name. In Claude Code, a project-level copy in .claude/skills/human-writing also works; that is how we tested it.",
+      a: "The README suggests sending your agent one line asking it to install the skill from https://github.com/KKKKhazix/human-writing. Since version 1.2.0, Claude Code can also install it from the plugin marketplace: run /plugin marketplace add KKKKhazix/human-writing, then /plugin install human-writing@human-writing. To install by hand, download human-writing-1.2.0.zip from the latest release, unzip it and put the whole human-writing folder into ~/.claude/skills/ for Claude Code or ~/.agents/skills/ for Codex, keeping the folder name. Copying SKILL.md alone is not enough; the references and scripts folders must come with it. In Claude Code, a project-level copy in .claude/skills/human-writing also works; that is how we tested it.",
     },
     {
       q: "Can I use it in ChatGPT without installing anything?",
-      a: "Yes. The repository includes dist/human-writing-lite.md, a short version with the five rules its author considers most effective. You paste it after your writing request in ChatGPT or a similar chat app. It is written in Chinese, so English users may want to translate it first; we have not tested the lite version.",
+      a: "Yes. The skill folder includes dist/human-writing-lite.md, a short version with five rules. You paste it after your writing request in ChatGPT or a similar chat app. It is written in Chinese, so English users may want to translate it first; we have not tested the lite version.",
+    },
+    {
+      q: "What changed in version 1.2.0?",
+      a: "Version 1.2.0 came out on 8 November 2026, after our test of 1.1.0. Its changelog lists four things. Fiction keeps its psychology: a user who wrote a long novel with the skill found the characters had almost no inner life, so the rules now say to cut only an emotion line that repeats what an action already shows. The Chinese checker catches more stock openings and closings and has fewer false alarms, for example on the colon in a time such as 10:30. The skill description is shorter and says not to use the skill for official documents, contracts, technical documentation, code or translation. Claude Code can install it from the plugin marketplace, and each release now carries a ZIP of the skill folder with checksums.",
     },
     {
       q: "Is it free?",
@@ -98,7 +102,7 @@ The timer helps. What made the biggest difference was keeping the phone out of t
 
 ## What we tested
 
-We wrote a short English post about three weeks with the Pomodoro Technique in the style people call “AI-sounding”: a sweeping opening line, a Firstly/Secondly/Finally skeleton, an “isn't just X, it's Y” turn, two dashes, “game-changer” and an uplifting last line. We asked Claude Code to rewrite it as a personal blog post, keeping only the facts already in the draft. One run loaded the skill; the other used the same model and the same request without it. We also ran the skill's own `check_prose.py` on all three texts.
+We wrote a short English post about three weeks with the Pomodoro Technique in the style people call “AI-sounding”: a sweeping opening line, a Firstly/Secondly/Finally skeleton, an “isn't just X, it's Y” turn, two dashes, “game-changer” and an uplifting last line. We asked Claude Code to rewrite it as a personal blog post, keeping only the facts already in the draft. One run loaded the skill, at version 1.1.0; the other used the same model and the same request without it. We also ran the skill's own `check_prose.py` on all three texts.
 
 ## What we found
 
@@ -108,3 +112,5 @@ We wrote a short English post about three weeks with the Pomodoro Technique in t
 - **The checker does not work in English.** On all three texts it stopped with a message that it found no Chinese characters, so in English you check the result by reading it.
 
 On a strong model the gain was real but moderate: the draft's clichés were gone in both versions, and the skill mainly added a plainer shape and slightly better restraint. One short rewrite is a small test. We have not yet tried long articles or weaker models, where the skill's material check and revision passes would have more to do.
+
+The test ran on 18 October 2026 with version 1.1.0, and we have not rerun it. Version 1.2.0 followed on 8 November 2026. It still has a checker that reads only Chinese and stops when it finds no Chinese characters. Its other changes are about fiction, the checker's Chinese patterns and installation, which this English test did not cover.
