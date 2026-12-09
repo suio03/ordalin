@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
+  ComparisonTableView,
+  CostSectionView,
   DecisionGuide,
   EditorialDisclosure,
   EditorialHero,
@@ -11,6 +13,7 @@ import {
   Prose,
   QuickPicks,
   RelatedEditorial,
+  SourcesSection,
 } from "@/components/editorial/editorial-parts";
 import { listRelatedEditorial } from "@/lib/editorial";
 import { editorialStructuredData, loadEditorial } from "@/lib/editorial/load";
@@ -36,15 +39,8 @@ export default async function BestPage({ params }: Params) {
   const related = listRelatedEditorial(page);
   const relatedTools = await listEditorialTools(related.flatMap((item) => item.kind === "compare" ? item.sides.map((side) => side.toolSlug) : item.picks.map((pick) => pick.toolSlug)));
 
-  return (
-    <main className={`${catalogStyles.main} ${catalogStyles.wide}`}>
-      <JsonLd data={editorialStructuredData(page, tools, appBaseUrl())} />
-      <EditorialHero page={page} missing={missing} />
-      <div className={styles.layout}>
-        <article className={styles.article}>
-          <Prose paragraphs={page.intro} />
-
-          {page.criteria.length ? (
+  const answerFirst = page.layout === "answer-first";
+  const criteria = page.criteria.length ? (
             <section className={styles.section} aria-labelledby="criteria-title">
               <h2 id="criteria-title">How we chose</h2>
               <ul className={styles.criteria}>
@@ -53,24 +49,50 @@ export default async function BestPage({ params }: Params) {
                 ))}
               </ul>
             </section>
-          ) : null}
-
-          <section className={styles.section} aria-labelledby="picks-title">
+          ) : null;
+  const picksSection = (
+    <section className={styles.section} aria-labelledby="picks-title">
             <h2 id="picks-title">The {picks.length} picks</h2>
             <div className={styles.pickList}>
               {picks.map((pick, index) => (
-                <PickEntry key={pick.toolSlug} pick={pick} tool={tools.get(pick.toolSlug)!} rank={index + 1} />
+                <PickEntry key={pick.toolSlug} pick={pick} tool={tools.get(pick.toolSlug)!} rank={index + 1} facts={!(answerFirst && page.comparison)} />
               ))}
             </div>
           </section>
-
-          <section className={styles.section} aria-labelledby="compare-title">
-            <h2 id="compare-title">Side by side</h2>
-            <FactsTable
+  );
+  const comparison = (
+    <section className={styles.section} aria-labelledby="compare-title">
+            <h2 id="compare-title">{answerFirst ? "At a glance" : "Side by side"}</h2>
+            {page.comparison ? <ComparisonTableView table={page.comparison} tools={tools} /> : null}
+            {page.comparison ? null : <FactsTable
               caption="Facts from each tool's official website"
               tools={picks.map((pick) => tools.get(pick.toolSlug)).filter((tool): tool is EditorialTool => Boolean(tool))}
-            />
+            />}
           </section>
+  );
+
+  return (
+    <main className={`${catalogStyles.main} ${catalogStyles.wide}`}>
+      <JsonLd data={editorialStructuredData(page, tools, appBaseUrl())} />
+      <EditorialHero page={page} missing={missing} />
+      <div className={styles.layout}>
+        <article className={styles.article}>
+          <Prose paragraphs={page.intro} />
+
+          {answerFirst ? (
+            <>
+              {comparison}
+              {criteria}
+              {picksSection}
+              {page.cost ? <CostSectionView cost={page.cost} tools={tools} /> : null}
+            </>
+          ) : (
+            <>
+              {criteria}
+              {picksSection}
+              {comparison}
+            </>
+          )}
 
           <DecisionGuide rows={page.decisionGuide} tools={tools} />
 
@@ -82,6 +104,7 @@ export default async function BestPage({ params }: Params) {
           ) : null}
 
           <FaqSection faq={page.faq} />
+          {page.sources ? <SourcesSection sources={page.sources} tools={tools} /> : null}
           <RelatedEditorial pages={related} tools={relatedTools} />
           <EditorialDisclosure />
         </article>

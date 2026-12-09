@@ -5,14 +5,15 @@ import { listLiveEditorial } from "./load";
 
 export function editorialMetadata(page: EditorialPage, indexable: boolean): Metadata {
   const url = editorialHref(page);
+  const title = page.metaTitle ?? page.title;
   return withSocial({
-    title: { absolute: `${page.title} | Ordalin` },
+    title: { absolute: `${title} | Ordalin` },
     description: page.description,
     alternates: { canonical: url },
     robots: { index: indexable, follow: true },
     openGraph: {
       type: "article",
-      title: page.title,
+      title,
       description: page.description,
       url,
       siteName: "Ordalin",

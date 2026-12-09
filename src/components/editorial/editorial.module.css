@@ -374,6 +374,53 @@
 
 .factsTable td { color: var(--color-text-secondary); }
 
+.byTool { min-width: 640px; }
+
+.costTable { min-width: 520px; }
+
+.costTable td:nth-child(2) { width: 30%; }
+
+.byTool thead th {
+  color: var(--color-text-tertiary);
+  font-family: var(--font-family-metadata);
+  font-size: var(--font-size-metadata);
+  font-weight: var(--font-weight-regular);
+}
+
+.byTool tbody th a {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-compact);
+  font-weight: var(--font-weight-strong);
+  text-underline-offset: 3px;
+}
+
+.afterProse { margin-top: var(--space-lg); }
+
+.sourceList {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-body);
+}
+
+.sourceList li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-md);
+}
+
+.sourceList strong { min-width: 130px; }
+
+.sourceList a {
+  color: var(--color-text-secondary);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
 .differences th:not(:first-child),
 .differences td { width: 40%; }
 

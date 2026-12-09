@@ -53,6 +53,32 @@ export function validateEditorialPage(page: EditorialPage): string[] {
     for (const row of page.decisionGuide) {
       if (!pickSlugs.has(row.toolSlug)) errors.push(`${where}: decision guide names ${row.toolSlug}, which is not a pick.`);
     }
+    if (page.kind === "best") {
+      if (page.metaTitle !== undefined && page.metaTitle.trim().length < 10) errors.push(`${where}: metaTitle is too short.`);
+      if (page.layout === "answer-first" && page.picks.some((pick) => !pick.heading?.trim())) {
+        errors.push(`${where}: the answer-first layout needs a heading on every pick.`);
+      }
+      const listed = [
+        ...(page.comparison?.rows ?? []),
+        ...(page.cost?.rows ?? []),
+        ...(page.sources?.items ?? []),
+      ];
+      for (const row of listed) {
+        if (!pickSlugs.has(row.toolSlug)) errors.push(`${where}: ${row.toolSlug} is in a table or source list but is not a pick.`);
+      }
+      if (page.comparison?.rows.some((row) => row.cells.length !== page.comparison!.columns.length)) {
+        errors.push(`${where}: every comparison row needs one cell per column.`);
+      }
+      if ((page.comparison || page.cost) && !page.sources) {
+        errors.push(`${where}: facts stated in the article need a sources list with the check date.`);
+      }
+      if (page.sources) {
+        if (!datePattern.test(page.sources.checkedOn)) errors.push(`${where}: sources.checkedOn must use YYYY-MM-DD.`);
+        if (page.sources.items.some((item) => !item.urls.length || item.urls.some((url) => !url.startsWith("https://")))) {
+          errors.push(`${where}: every source needs at least one https URL.`);
+        }
+      }
+    }
     if (page.kind === "alternatives" && pickSlugs.has(page.anchorSlug)) {
       errors.push(`${where}: the anchor tool cannot also be a pick.`);
     }

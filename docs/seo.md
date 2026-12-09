@@ -8,7 +8,7 @@ share tags, and how to check them. Route-level indexing policy lives in
 
 | Value | Source |
 | --- | --- |
-| `<title>` | The page's `title` plus the layout template `%s · Ordalin`. Pages that need an exact title use `{ absolute: "… \| Ordalin" }` (editorial articles, curated tool profiles). |
+| `<title>` | The page's `title` plus the layout template `%s · Ordalin`. Pages that need an exact title use `{ absolute: "… \| Ordalin" }` (editorial articles, curated tool profiles). An editorial article may set `metaTitle` when the `<title>` and share title should differ from its H1. |
 | Description | The page's `description`; the layout's sitewide description is only a fallback. |
 | Canonical | `alternates.canonical`, a relative path resolved against `metadataBase` (`NEXT_PUBLIC_APP_URL`). Paginated catalogue and category pages keep `?page=N`; filtered views canonicalise to the unfiltered page. |
 | Robots | Omitted means indexable. Rules are listed below. |

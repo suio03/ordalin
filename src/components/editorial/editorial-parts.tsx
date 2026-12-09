@@ -7,10 +7,13 @@ import {
   editorialKindLabels,
   editorialPaths,
   formatEditorialDate,
+  type ComparisonTable,
+  type CostSection,
   type DecisionRow,
   type EditorialFaq,
   type EditorialPage,
   type EditorialPick,
+  type SourceList,
 } from "@/lib/editorial";
 import type { EditorialTool } from "@/lib/repositories/catalog";
 import catalogStyles from "@/components/directory/catalog-page.module.css";
@@ -110,7 +113,8 @@ export function QuickPicks({ picks, tools }: { picks: EditorialPick[]; tools: Ma
   );
 }
 
-export function PickEntry({ pick, tool, rank }: { pick: EditorialPick; tool: EditorialTool; rank: number }) {
+/** `facts={false}` leaves out the live pricing and platform facts, for pages whose own table states them. */
+export function PickEntry({ pick, tool, rank, facts = true }: { pick: EditorialPick; tool: EditorialTool; rank: number; facts?: boolean }) {
   return (
     <article className={styles.pick} id={`pick-${tool.slug}`} tabIndex={-1}>
       <header className={styles.pickHeader}>
@@ -118,15 +122,17 @@ export function PickEntry({ pick, tool, rank }: { pick: EditorialPick; tool: Edi
         <ToolMark name={tool.name} logoAssetKey={tool.logoAssetKey} variant="option" />
         <div>
           <p className={styles.pickLabel}>{pick.label}</p>
-          <h3>{tool.name}</h3>
+          <h3>{pick.heading ? `${tool.name}: ${pick.heading}` : tool.name}</h3>
           <p className={styles.pickTagline}>{tool.tagline}</p>
         </div>
       </header>
-      <dl className={styles.pickFacts}>
-        <div><dt>Pricing</dt><dd>{pricingLabel(tool)}</dd></div>
-        <div><dt>Available on</dt><dd>{tool.platforms.length ? tool.platforms.join(" · ") : "Not yet verified"}</dd></div>
-        <div><dt>Category</dt><dd>{tool.primaryCategory.name}</dd></div>
-      </dl>
+      {facts ? (
+        <dl className={styles.pickFacts}>
+          <div><dt>Pricing</dt><dd>{pricingLabel(tool)}</dd></div>
+          <div><dt>Available on</dt><dd>{tool.platforms.length ? tool.platforms.join(" · ") : "Not yet verified"}</dd></div>
+          <div><dt>Category</dt><dd>{tool.primaryCategory.name}</dd></div>
+        </dl>
+      ) : null}
       <Prose paragraphs={pick.summary} />
       <dl className={styles.fitGrid}>
         <div className={styles.fitGood}><dt>Choose it if</dt><dd>{pick.bestFor}</dd></div>
@@ -176,6 +182,83 @@ export function FactsTable({ tools, caption }: { tools: EditorialTool[]; caption
         </tbody>
       </table>
     </div>
+  );
+}
+
+/** The article's own comparison: one row per pick, facts read on the sources' check date. */
+export function ComparisonTableView({ table, tools }: { table: ComparisonTable; tools: Map<string, EditorialTool> }) {
+  const rows = table.rows.filter((row) => tools.has(row.toolSlug));
+  if (!rows.length) return null;
+  return (
+    <div className={styles.tableWrap}>
+      <table className={`${styles.factsTable} ${styles.byTool}`}>
+        <caption>{table.caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tool</th>
+            {table.columns.map((column) => <th scope="col" key={column}>{column}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.toolSlug}>
+              <th scope="row"><a href={`#pick-${row.toolSlug}`}>{tools.get(row.toolSlug)!.name}</a></th>
+              {row.cells.map((cell, index) => <td key={table.columns[index]}>{cell}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function CostSectionView({ cost, tools }: { cost: CostSection; tools: Map<string, EditorialTool> }) {
+  const rows = cost.rows.filter((row) => tools.has(row.toolSlug));
+  if (!rows.length) return null;
+  return (
+    <section className={styles.section} aria-labelledby="cost-title">
+      <h2 id="cost-title">{cost.title}</h2>
+      <Prose paragraphs={cost.intro} />
+      <div className={`${styles.tableWrap} ${styles.afterProse}`}>
+        <table className={`${styles.factsTable} ${styles.byTool} ${styles.costTable}`}>
+          <thead>
+            <tr><th scope="col">Tool</th><th scope="col">Cost</th><th scope="col">How it is worked out</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.toolSlug}>
+                <th scope="row"><a href={`#pick-${row.toolSlug}`}>{tools.get(row.toolSlug)!.name}</a></th>
+                <td>{row.cost}</td>
+                <td>{row.basis}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+export function SourcesSection({ sources, tools }: { sources: SourceList; tools: Map<string, EditorialTool> }) {
+  const items = sources.items.filter((item) => tools.has(item.toolSlug));
+  if (!items.length) return null;
+  return (
+    <section className={styles.section} aria-labelledby="sources-title">
+      <h2 id="sources-title">
+        Sources, read <time dateTime={sources.checkedOn}>{formatEditorialDate(sources.checkedOn)}</time>
+      </h2>
+      <Prose paragraphs={[sources.note]} />
+      <ul className={styles.sourceList}>
+        {items.map((item) => (
+          <li key={item.toolSlug}>
+            <strong>{tools.get(item.toolSlug)!.name}</strong>
+            {item.urls.map((url) => (
+              <a key={url} href={url} target="_blank" rel="nofollow noopener noreferrer">{url.replace(/^https:\/\/(www\.)?/, "")}</a>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

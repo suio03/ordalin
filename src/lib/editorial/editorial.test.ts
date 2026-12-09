@@ -81,6 +81,18 @@ describe("validateEditorialPage", () => {
     expect(validateEditorialPage({ ...bestPage, disclosure: "Scribix and Ordalin share an owner." })).toEqual([]);
   });
 
+  it("checks the answer-first parts of a best-of page", () => {
+    const slug = bestPage.picks[0].toolSlug;
+    const sources = { checkedOn: "2026-12-09", note: "Read on the vendors' pages.", items: [{ toolSlug: slug, urls: ["https://example.com/pricing"] }] };
+    const comparison = { caption: "Facts", columns: ["Length", "Price"], rows: [{ toolSlug: slug, cells: ["3 minutes", "$10"] }] };
+    expect(validateEditorialPage({ ...bestPage, metaTitle: "A longer title for search results", comparison, sources })).toEqual([]);
+    expect(validateEditorialPage({ ...bestPage, layout: "answer-first" }).join("\n")).toMatch(/heading on every pick/);
+    expect(validateEditorialPage({ ...bestPage, comparison }).join("\n")).toMatch(/sources list/);
+    expect(validateEditorialPage({ ...bestPage, sources, comparison: { ...comparison, rows: [{ toolSlug: slug, cells: ["3 minutes"] }] } }).join("\n")).toMatch(/one cell per column/);
+    expect(validateEditorialPage({ ...bestPage, sources, comparison: { ...comparison, rows: [{ toolSlug: "not-a-pick", cells: ["a", "b"] }] } }).join("\n")).toMatch(/not a pick/);
+    expect(validateEditorialPage({ ...bestPage, sources: { ...sources, items: [{ toolSlug: slug, urls: ["http://example.com"] }] } }).join("\n")).toMatch(/https URL/);
+  });
+
   it("requires compare slugs to name both sides", () => {
     const errors = validateEditorialPage({
       ...bestPage,

@@ -48,6 +48,23 @@ Best-of: 3–8 picks. Each pick has an award-style `label`, `bestFor`,
 the other picks. Add `criteria` (how we chose), a `decisionGuide` mapping
 situations to picks and a short `closing` take.
 
+Best-of, answer-first (optional, `layout: "answer-first"`; first used by
+`/best/ai-music-video-generators`, 2026-12-09). The intro's first paragraph
+names the picks by use. Then come the article's own `comparison` table (one row
+per pick), the criteria, the picks headed `<Tool>: <heading>`, an optional
+`cost` section, the decision guide, FAQ and `sources`. `metaTitle` sets a
+`<title>` that differs from the H1. Rules:
+
+- Cells in `comparison` and `cost` are facts the article states itself, so each
+  must be on the tool's official pages as read on `sources.checkedOn`. Write
+  "not published" or "not stated" where the pages are silent; never estimate.
+- `sources` lists the pages read for every pick and is required whenever
+  `comparison` or `cost` is present.
+- With `comparison`, pick entries leave out the live pricing and platform
+  facts, because the table carries them. Update the table and `updatedAt`
+  when a profile's prices change.
+- Pages without `layout` render exactly as before.
+
 Alternatives: the anchor is the tool being replaced and is never a pick.
 `whySwitch` lists concrete reasons people leave it (price, platform, privacy,
 missing feature), each supported by the anchor's profile. 3–8 picks as above.
