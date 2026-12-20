@@ -34,7 +34,7 @@ describe("production analytics", () => {
     installAnalytics(browser, "G-TEST123");
     installAnalytics(browser, "G-TEST123");
     expect(scripts).toHaveLength(2);
-    expect(scripts[0]).toMatchObject({ src: "https://actone.app/js/script.js", defer: true, dataset: { domain: "ordalin.com" } });
+    expect(scripts[0]).toMatchObject({ src: "https://recount.tools/js/script.js", defer: true, dataset: { domain: "ordalin.com", mirror: "https://actone.app/api/event" } });
     expect(scripts[1].src).toBe("https://www.googletagmanager.com/gtag/js?id=G-TEST123");
     expect(events.map(event => Array.from(event as ArrayLike<unknown>)[0])).toEqual(["js", "config"]);
   });

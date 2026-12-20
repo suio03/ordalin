@@ -1,6 +1,9 @@
 export const GA_MEASUREMENT_ID = "G-L83JR8ZZRV";
 export const PLAUSIBLE_DOMAIN = "ordalin.com";
-export const PLAUSIBLE_SCRIPT = "https://actone.app/js/script.js";
+// Recount's tracker (recount.tools, the owner's analytics): it keeps Plausible's window.plausible API
+// and sends every event to Plausible (actone.app) too until the dual run ends.
+export const PLAUSIBLE_SCRIPT = "https://recount.tools/js/script.js";
+export const PLAUSIBLE_MIRROR = "https://actone.app/api/event";
 
 export function isProductionAnalyticsHost(hostname: string) {
   return hostname === "ordalin.com" || hostname === "www.ordalin.com";
@@ -133,6 +136,7 @@ export function installAnalytics(browser: AnalyticsWindow, measurementId?: strin
     script.id = "ordalin-plausible";
     script.defer = true;
     script.dataset.domain = PLAUSIBLE_DOMAIN;
+    script.dataset.mirror = PLAUSIBLE_MIRROR;
     script.src = PLAUSIBLE_SCRIPT;
     document.head.appendChild(script);
   }
