@@ -228,9 +228,10 @@ source attribution. No database migration is required for this envelope.
 
 ## Website analytics
 
-The root layout loads Plausible and GA4 after hydration, using the same Plausible
-host as Pixfy (`https://actone.app/js/script.js`) with the separate `ordalin.com`
-site. Its reporting timezone is Australia/Melbourne.
+The root layout loads Recount (the owner's analytics, `https://recount.tools/js/script.js`,
+site `ordalin.com`, cookieless) and GA4 after hydration. Recount's tracker keeps
+the `window.plausible` API, so the code still uses that name. The self-hosted
+Plausible (`actone.app`) was retired on 2026-12-20; nothing is sent there.
 
 The official site's public GA4 web-stream ID remains the default in
 `src/lib/analytics.ts`. `NEXT_PUBLIC_GA_MEASUREMENT_ID` can override it at build
@@ -241,15 +242,15 @@ site's trackers.
 
 Only `ordalin.com` and `www.ordalin.com` load analytics scripts. Localhost,
 workers.dev and other preview hosts send no events. Trackers initialize once;
-Plausible handles History API navigation and GA4 uses Enhanced Measurement.
+The Recount tracker handles History API navigation and GA4 uses Enhanced Measurement.
 Keep GA4 page views on browser-history changes enabled and do not add duplicate
 manual page_view events. No Clarity, user IDs or form values are collected.
 Verify reception on the production site after deployment; local checks
 intentionally cannot populate these dashboards.
 
-### Custom events (Plausible and GA4)
+### Custom events (Recount and GA4)
 
-Business events go to Plausible through
+Business events go to Recount through
 `trackEvent()` in `src/lib/analytics.ts`. GA4 receives the same events with
 snake_case names (`outbound_click`, `tool_open`, `search`, ...); their params
 are reportable in GA4 only after being registered as custom dimensions. One delegated click listener covers links, so
@@ -276,11 +277,10 @@ server components only add `data-*` attributes.
 - `query` is trimmed, lower-cased and cut to 100 characters; `results` is a
   bucket (`0`, `1-5`, `6-20`, `21+`). Filter and pagination changes for the same
   query are not new searches.
-- Same-tab outbound links wait for Plausible's callback (at most 1 s) before
-  leaving, because the script sends with XHR.
-- Goals and custom properties are managed with `bin/plausible-admin` in the
-  self-hosted analytics repository (`docs/events/ordalin.json`). When adding an
-  event or prop here, run `events sync` / `properties add` for `ordalin.com` too.
+- Same-tab outbound links wait for the tracker's callback (at most 1 s) before
+  leaving, so the request is not cancelled.
+- Recount stores every event and property as sent; nothing has to be registered.
+  Mark an event as a goal with Recount's `add_goal` when it should count as one.
 
 ### Core metric
 

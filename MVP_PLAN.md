@@ -507,12 +507,12 @@ Reciprocal-link status is later stored privately. It never affects organic order
 ### Product success measurement
 
 Baseline pageview collection is implemented with the dedicated `ordalin.com`
-Plausible site on `actone.app` and Ordalin's GA4 web stream. Trackers load after
+Recount site (`recount.tools`) and Ordalin's GA4 web stream. Trackers load after
 hydration only on the production domains and initialize once; local and preview
 hosts send no events. Deployment and dashboard reception are separate checks.
-See `docs/environment.md#website-analytics` for configuration. Plausible custom
+See `docs/environment.md#website-analytics` for configuration. Recount custom
 events cover outbound visits, tool-profile progression, searches (with result
-buckets) and the submission funnel; repeat visits come from Plausible's built-in
+buckets) and the submission funnel; repeat visits come from Recount's
 reports. GA4 stays page-view only.
 
 Ordalin is an outbound discovery product. A visitor who finds a suitable tool

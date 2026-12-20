@@ -9,7 +9,7 @@
 
 ### Removed
 
-- The Recount tracker (`recount.tools`) and its event mirroring; Plausible and GA4 remain.
+- The self-hosted Plausible (`actone.app`): the page loads Recount's tracker (`recount.tools`, cookieless) and no longer mirrors events to Plausible. GA4 remains.
 
 ## [0.5.0] - 2026-08-27
 

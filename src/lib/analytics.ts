@@ -1,9 +1,8 @@
 export const GA_MEASUREMENT_ID = "G-L83JR8ZZRV";
 export const PLAUSIBLE_DOMAIN = "ordalin.com";
-// Recount's tracker (recount.tools, the owner's analytics): it keeps Plausible's window.plausible API
-// and sends every event to Plausible (actone.app) too until the dual run ends.
+// Recount's tracker (recount.tools, the owner's analytics): it keeps Plausible's window.plausible API.
+// Loaded cookieless: the privacy page says analytics sets no cookies.
 export const PLAUSIBLE_SCRIPT = "https://recount.tools/js/script.js";
-export const PLAUSIBLE_MIRROR = "https://actone.app/api/event";
 
 export function isProductionAnalyticsHost(hostname: string) {
   return hostname === "ordalin.com" || hostname === "www.ordalin.com";
@@ -29,7 +28,7 @@ export function gaEventName(name: string) {
   return name.trim().toLowerCase().replace(/\s+/g, "_");
 }
 
-// Custom events go to Plausible and GA4 (Plausible owns the callback).
+// Custom events go to Recount (through window.plausible) and GA4 (the tracker owns the callback).
 // The trackers exist only on the production hosts (installAnalytics creates
 // their queues), so this is a no-op elsewhere.
 export function trackEvent(name: string, props?: EventProps, callback?: () => void) {
@@ -109,7 +108,7 @@ function installClickTracking(browser: AnalyticsWindow) {
       trackEvent(tracked.name, tracked.props);
       return;
     }
-    // Plausible sends with XHR, which an immediate same-tab navigation cancels.
+    // The tracker's request can be cancelled by an immediate same-tab navigation.
     event.preventDefault();
     let left = false;
     const leave = () => {
@@ -122,13 +121,13 @@ function installClickTracking(browser: AnalyticsWindow) {
   });
 }
 
-// Loaded once from the root layout. Plausible and GA4 handle History API navigation;
+// Loaded once from the root layout. The tracker and GA4 handle History API navigation;
 // do not add a second usePathname-based pageview sender.
 export function installAnalytics(browser: AnalyticsWindow, measurementId?: string) {
   if (!isProductionAnalyticsHost(browser.location.hostname)) return;
   const document = browser.document;
   if (!document.getElementById("ordalin-plausible")) {
-    // Plausible's documented command queue; the script replays it once loaded.
+    // The window.plausible command queue; the tracker replays it once loaded.
     const queue: Plausible = (...args) => { (queue.q = queue.q || []).push(args); };
     browser.plausible = browser.plausible || queue;
     installClickTracking(browser);
@@ -136,7 +135,7 @@ export function installAnalytics(browser: AnalyticsWindow, measurementId?: strin
     script.id = "ordalin-plausible";
     script.defer = true;
     script.dataset.domain = PLAUSIBLE_DOMAIN;
-    script.dataset.mirror = PLAUSIBLE_MIRROR;
+    script.dataset.cookieless = "true";
     script.src = PLAUSIBLE_SCRIPT;
     document.head.appendChild(script);
   }

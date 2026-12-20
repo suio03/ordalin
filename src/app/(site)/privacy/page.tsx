@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <section>
           <h2>When you browse</h2>
           <ul>
-            <li><strong>Analytics.</strong> We count visits with a self-hosted Plausible instance. It sets no cookies and does not store IP addresses or build profiles of individual visitors; we see totals such as page views, referrers and countries.</li>
+            <li><strong>Analytics.</strong> We count visits with our own analytics. It sets no cookies and does not store IP addresses or build profiles of individual visitors; we see totals such as page views, referrers and countries.</li>
             <li><strong>Hosting and security.</strong> The site runs on Cloudflare, which processes your IP address and request details to deliver pages and block abuse.</li>
             <li><strong>Theme.</strong> Your light or dark choice is saved in your browser&apos;s local storage and never sent to us.</li>
             <li><strong>Free tools.</strong> Image tools such as circle crop work inside your browser; your images are not uploaded. Tools that check a website fetch the URL you enter from our server and do not store your details.</li>

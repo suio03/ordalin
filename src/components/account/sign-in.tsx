@@ -112,7 +112,7 @@ export function AccountControl({ className }: { className?: string }) {
   }, [pathname]);
 
   const start = `/api/auth/google?${new URLSearchParams({ next: state.next })}`;
-  // Plausible sends with XHR, which an immediate same-tab navigation cancels: wait for it, at most 1 s.
+  // An immediate same-tab navigation can cancel the tracker's request: wait for it, at most 1 s.
   const onStart = (event: MouseEvent<HTMLAnchorElement>) => {
     rememberReason(state.reason);
     const plain = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
