@@ -229,7 +229,8 @@ source attribution. No database migration is required for this envelope.
 ## Website analytics
 
 The root layout loads Recount (the owner's analytics, `https://recount.tools/js/script.js`,
-site `ordalin.com`, cookieless) and GA4 after hydration. Recount's tracker keeps
+site `ordalin.com`, cookie mode: a random visitor id in the first-party cookie
+`rc_vid`) and GA4 after hydration. Recount's tracker keeps
 the `window.plausible` API, so the code still uses that name. The self-hosted
 Plausible (`actone.app`) was retired on 2026-12-20; nothing is sent there.
 

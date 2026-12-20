@@ -18,14 +18,14 @@ export default function PrivacyPage() {
         <div>
           <p className={styles.eyebrow}>Updated 13 November 2026</p>
           <h1>Privacy policy</h1>
-          <p className={styles.description}>Ordalin collects as little as it can. Browsing needs no account and sets no tracking cookies; we keep personal data only when you sign in, submit a tool or buy credits.</p>
+          <p className={styles.description}>Ordalin collects as little as it can. Browsing needs no account; we keep personal data only when you sign in, submit a tool or buy credits.</p>
         </div>
       </header>
       <div className={styles.prose}>
         <section>
           <h2>When you browse</h2>
           <ul>
-            <li><strong>Analytics.</strong> We count visits with our own analytics. It sets no cookies and does not store IP addresses or build profiles of individual visitors; we see totals such as page views, referrers and countries.</li>
+            <li><strong>Analytics.</strong> We count visits with our own analytics, which we host ourselves. It keeps a random visitor ID in a first-party cookie (<code>rc_vid</code>, kept for just over a year) so that return visits are counted as one visitor. It does not store IP addresses, and this data is not shared with third parties; we see totals such as page views, referrers and countries.</li>
             <li><strong>Hosting and security.</strong> The site runs on Cloudflare, which processes your IP address and request details to deliver pages and block abuse.</li>
             <li><strong>Theme.</strong> Your light or dark choice is saved in your browser&apos;s local storage and never sent to us.</li>
             <li><strong>Free tools.</strong> Image tools such as circle crop work inside your browser; your images are not uploaded. Tools that check a website fetch the URL you enter from our server and do not store your details.</li>

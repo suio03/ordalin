@@ -9,7 +9,7 @@
 
 ### Removed
 
-- The self-hosted Plausible (`actone.app`): the page loads Recount's tracker (`recount.tools`, cookieless) and no longer mirrors events to Plausible. GA4 remains.
+- The self-hosted Plausible (`actone.app`): the page loads Recount's tracker (`recount.tools`, with its first-party visitor cookie `rc_vid`, which the privacy page now describes) and no longer mirrors events to Plausible. GA4 remains.
 
 ## [0.5.0] - 2026-08-27
 

@@ -1,7 +1,7 @@
 export const GA_MEASUREMENT_ID = "G-L83JR8ZZRV";
 export const PLAUSIBLE_DOMAIN = "ordalin.com";
 // Recount's tracker (recount.tools, the owner's analytics): it keeps Plausible's window.plausible API.
-// Loaded cookieless: the privacy page says analytics sets no cookies.
+// Loaded in cookie mode: a random visitor id in the first-party cookie rc_vid (the privacy page says so).
 export const PLAUSIBLE_SCRIPT = "https://recount.tools/js/script.js";
 
 export function isProductionAnalyticsHost(hostname: string) {
@@ -135,7 +135,6 @@ export function installAnalytics(browser: AnalyticsWindow, measurementId?: strin
     script.id = "ordalin-plausible";
     script.defer = true;
     script.dataset.domain = PLAUSIBLE_DOMAIN;
-    script.dataset.cookieless = "true";
     script.src = PLAUSIBLE_SCRIPT;
     document.head.appendChild(script);
   }
