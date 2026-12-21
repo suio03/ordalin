@@ -1,6 +1,7 @@
 import type { EditorialPage } from "@/lib/editorial/types";
 import { aiMusicGenerators } from "./best/ai-music-generators";
 import { aiMusicVideoGenerators } from "./best/ai-music-video-generators";
+import { aiMusicVideoGeneratorsNoSubscription } from "./best/ai-music-video-generators-no-subscription";
 import { characterAiAlternatives } from "./alternatives/character-ai";
 import { cursorAlternatives } from "./alternatives/cursor";
 import { fathomAlternatives } from "./alternatives/fathom";
@@ -22,7 +23,7 @@ import { demoEditorialPages } from "./demo";
 
 // Add one static import per article so the bundle works on Cloudflare Workers
 // without runtime filesystem reads. Keep each list alphabetical.
-export const bestPages: EditorialPage[] = [aiMusicGenerators, aiMusicVideoGenerators, longVideoToShortClips];
+export const bestPages: EditorialPage[] = [aiMusicGenerators, aiMusicVideoGenerators, aiMusicVideoGeneratorsNoSubscription, longVideoToShortClips];
 export const alternativesPages: EditorialPage[] = [characterAiAlternatives, cursorAlternatives, fathomAlternatives, polybuzzAlternatives, sunoAlternatives, udioAlternatives, wisprFlowAlternatives];
 export const comparePages: EditorialPage[] = [aceMusicVsSuno, haikuVsLuna, argonVsOpus, granolaVsOtter, heygenVsSynthesia, otterVsFireflies, sunoVsUdio, viduQ4VsMinimaxH3, kling4VsViduQ4];
 
